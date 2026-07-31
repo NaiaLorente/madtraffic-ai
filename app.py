@@ -210,7 +210,7 @@ async def consulta(req: ConsultaRequest, request: Request):
         if not has_usable_llm_key():
             raise HTTPException(
                 status_code=400,
-                detail="No LLM API key configured. Add your OpenRouter or xAI key in Settings 🔑 to use the assistant.",
+                detail="No LLM API key configured. Add your OpenRouter, xAI, or Groq key in Settings 🔑 to use the assistant.",
             )
 
         session_id = req.session_id
@@ -1610,7 +1610,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 </div>
 
                 <p style="color:var(--text-dim);font-size:13px;line-height:1.6;margin-bottom:18px;">
-                    This deployment may not ship with a shared API key. Bring your own <b style="color:white;">OpenRouter</b> or <b style="color:white;">xAI</b> key to chat — it is stored only in your browser's <code>localStorage</code> and sent directly with each request. It is never saved or logged on the server.
+                    This deployment may not ship with a shared API key. Bring your own <b style="color:white;">OpenRouter</b>, <b style="color:white;">xAI</b>, or <b style="color:white;">Groq</b> key to chat — it is stored only in your browser's <code>localStorage</code> and sent directly with each request. It is never saved or logged on the server.
                 </p>
 
                 <div style="display:flex;flex-direction:column;gap:14px;">
@@ -1619,15 +1619,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                         <select id="byokProvider" style="width:100%;padding:9px 10px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.05);border:1px solid var(--border);color:white;font-family:inherit;font-size:13px;">
                             <option value="openrouter">OpenRouter (openrouter.ai/keys)</option>
                             <option value="xai">xAI / Grok (console.x.ai)</option>
+                            <option value="groq">Groq (console.groq.com/keys)</option>
                         </select>
                     </div>
                     <div>
                         <label style="font-size:12px;font-weight:600;color:var(--text-dim);display:block;margin-bottom:6px;">API Key</label>
-                        <input type="password" id="byokApiKey" placeholder="sk-or-v1-… or xai-…" autocomplete="off" style="width:100%;padding:9px 10px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.05);border:1px solid var(--border);color:white;font-family:inherit;font-size:13px;box-sizing:border-box;">
+                        <input type="password" id="byokApiKey" placeholder="sk-or-v1-… / xai-… / gsk_…" autocomplete="off" style="width:100%;padding:9px 10px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.05);border:1px solid var(--border);color:white;font-family:inherit;font-size:13px;box-sizing:border-box;">
                     </div>
                     <div>
                         <label style="font-size:12px;font-weight:600;color:var(--text-dim);display:block;margin-bottom:6px;">Model <span style="font-weight:400;">(optional override)</span></label>
-                        <input type="text" id="byokModel" placeholder="e.g. deepseek/deepseek-v3.2 or grok-4-fast" autocomplete="off" style="width:100%;padding:9px 10px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.05);border:1px solid var(--border);color:white;font-family:inherit;font-size:13px;box-sizing:border-box;">
+                        <input type="text" id="byokModel" placeholder="e.g. deepseek/deepseek-v3.2, grok-4-fast, llama-3.3-70b-versatile" autocomplete="off" style="width:100%;padding:9px 10px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.05);border:1px solid var(--border);color:white;font-family:inherit;font-size:13px;box-sizing:border-box;">
                     </div>
                     <div style="display:flex;gap:8px;margin-top:6px;">
                         <button class="btn-primary" style="flex:1;" onclick="saveApiKeySettings()">Save</button>
@@ -1976,7 +1977,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
                     How does it work?
                 </button>
-                <button class="btn-how-it-works" id="btnApiKey" style="margin-left: 8px;" onclick="openApiKeySettings()" title="Use your own OpenRouter or xAI API key">
+                <button class="btn-how-it-works" id="btnApiKey" style="margin-left: 8px;" onclick="openApiKeySettings()" title="Use your own OpenRouter, xAI, or Groq API key">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-9.6 9.6"></path><circle cx="7.5" cy="16.5" r="4.5"></circle><path d="M15.5 7.5l2 2"></path><path d="M18 5l2 2"></path></svg>
                     <span id="apiKeyBtnLabel">API Key</span>
                 </button>

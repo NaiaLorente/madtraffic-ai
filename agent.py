@@ -140,10 +140,12 @@ OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "")
 _PROVIDER_BASE_URLS = {
     "openrouter": "https://openrouter.ai/api/v1",
     "xai": "https://api.x.ai/v1",
+    "groq": "https://api.groq.com/openai/v1",
 }
 _PROVIDER_DEFAULT_MODELS = {
     "openrouter": "deepseek/deepseek-v3.2",
     "xai": "grok-4-fast",
+    "groq": "llama-3.3-70b-versatile",
 }
 _REQUEST_LLM_OVERRIDE: "ContextVar[Optional[dict]]" = ContextVar(
     "_REQUEST_LLM_OVERRIDE", default=None

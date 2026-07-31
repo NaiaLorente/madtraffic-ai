@@ -7,7 +7,7 @@
 
 Built as a Bachelor's thesis (TFG) project at the University of Deusto. It combines a large language model with an analytical database of Madrid's ~4,700 traffic sensors (recording every 15 minutes since 2018) so that anyone can ask things like *"What's the best time to drive from A1 to Gran Vía on a Monday?"* and get an answer backed by real data — not a plausible-sounding guess.
 
-🎥 **Demo video:** _link coming soon_ — no live-hosted instance right now (see [Running it yourself](#getting-started) below), but the code runs as-is with [your own OpenRouter/xAI key](#bring-your-own-key-byok).
+🎥 **Demo video:** _link coming soon_ — no live-hosted instance right now (see [Running it yourself](#getting-started) below), but the code runs as-is with [your own OpenRouter/xAI/Groq key](#bring-your-own-key-byok).
 
 ---
 
@@ -30,7 +30,7 @@ Browser (chat UI)
       └── ChromaDB ─── multilingual semantic index of zones/streets
       │
       ▼
-  LLM (via OpenRouter or xAI) — reasons over language only;
+  LLM (via OpenRouter, xAI, or Groq) — reasons over language only;
   the database is always the source of truth for numbers
 ```
 
@@ -68,14 +68,14 @@ Every LLM call, chain step, and retriever query is traced end-to-end via [LangSm
 
 ## Bring your own key (BYOK)
 
-The app doesn't need a server-side API key baked in. Click **🔑 API Key** in the header and paste your own **OpenRouter** or **xAI** key — it's stored only in your browser's `localStorage`, sent directly with each request via headers, and never persisted or logged server-side. This is what would make it safe to deploy publicly without exposing your own key or spend to visitors.
+The app doesn't need a server-side API key baked in. Click **🔑 API Key** in the header and paste your own **OpenRouter**, **xAI**, or **Groq** key — it's stored only in your browser's `localStorage`, sent directly with each request via headers, and never persisted or logged server-side. This is what would make it safe to deploy publicly without exposing your own key or spend to visitors.
 
 If you're self-hosting for personal/local use, you can skip this entirely and just set `OPENROUTER_API_KEY` in `.env` instead — the server falls back to that whenever a request doesn't carry its own key.
 
 ## Tech stack
 
 **Backend:** FastAPI · DuckDB · ChromaDB · LangChain · LangSmith
-**LLM:** OpenRouter (DeepSeek by default) or xAI, OpenAI-compatible
+**LLM:** OpenRouter (DeepSeek by default), xAI, or Groq — all OpenAI-compatible
 **Data:** GeoPandas/Shapely (zone geometry) · Pandas · BeautifulSoup (scraping)
 **Frontend:** vanilla HTML/JS + Leaflet (map)
 
@@ -87,7 +87,7 @@ Requires Python 3.12+.
 git clone https://github.com/<your-username>/madtraffic-ai.git
 cd madtraffic-ai
 pip install -r requirements.txt
-cp .env.example .env   # fill in your OpenRouter/xAI key, or leave blank for BYOK-only mode
+cp .env.example .env   # fill in your OpenRouter/xAI/Groq key, or leave blank for BYOK-only mode
 ```
 
 Build the local data stores (historical traffic data + zone/RAG index) — see each script's docstring for details and data-source URLs:

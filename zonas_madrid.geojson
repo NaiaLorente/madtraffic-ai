@@ -1,0 +1,791 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "norte_a1",
+        "name": "Acceso Norte A-1 (Burgos)",
+        "tipo": "acceso",
+        "stroke": "#e74c3c",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#e74c3c",
+        "fill-opacity": 0.25
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.710, 40.490],
+            [-3.660, 40.490],
+            [-3.660, 40.560],
+            [-3.710, 40.560],
+            [-3.710, 40.490]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "noreste_a2",
+        "name": "Acceso Noreste A-2 (Barcelona/Aragón)",
+        "tipo": "acceso",
+        "stroke": "#e67e22",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#e67e22",
+        "fill-opacity": 0.25
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.580, 40.420],
+            [-3.625, 40.420],
+            [-3.650, 40.450],
+            [-3.660, 40.490],
+            [-3.660, 40.560],
+            [-3.580, 40.560],
+            [-3.580, 40.420]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "noroeste_a6",
+        "name": "Acceso Noroeste A-6 (Galicia/CyL)",
+        "tipo": "acceso",
+        "stroke": "#f1c40f",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#f1c40f",
+        "fill-opacity": 0.25
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.820, 40.490],
+            [-3.710, 40.490],
+            [-3.710, 40.560],
+            [-3.820, 40.560],
+            [-3.820, 40.490]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "sur_a4",
+        "name": "Acceso Sur A-4 (Andalucía)",
+        "tipo": "acceso",
+        "stroke": "#2ecc71",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#2ecc71",
+        "fill-opacity": 0.25
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.698, 40.310],
+            [-3.668, 40.310],
+            [-3.668, 40.380],
+            [-3.698, 40.385],
+            [-3.698, 40.310]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "sur_a42",
+        "name": "Acceso Sur A-42 (Toledo)",
+        "tipo": "acceso",
+        "stroke": "#1abc9c",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#1abc9c",
+        "fill-opacity": 0.25
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.760, 40.310],
+            [-3.698, 40.310],
+            [-3.698, 40.385],
+            [-3.728, 40.385],
+            [-3.744, 40.398],
+            [-3.760, 40.395],
+            [-3.760, 40.310]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "oeste_a5",
+        "name": "Acceso Oeste A-5 (Extremadura/Portugal)",
+        "tipo": "acceso",
+        "stroke": "#3498db",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#3498db",
+        "fill-opacity": 0.25
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.820, 40.395],
+            [-3.760, 40.395],
+            [-3.744, 40.398],
+            [-3.738, 40.406],
+            [-3.740, 40.414],
+            [-3.738, 40.440],
+            [-3.732, 40.453],
+            [-3.740, 40.456],
+            [-3.720, 40.466],
+            [-3.710, 40.490],
+            [-3.820, 40.490],
+            [-3.820, 40.395]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "este_a3",
+        "name": "Acceso Este A-3 (Valencia/Levante)",
+        "tipo": "acceso",
+        "stroke": "#9b59b6",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#9b59b6",
+        "fill-opacity": 0.25
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.668, 40.310],
+            [-3.580, 40.310],
+            [-3.580, 40.380],
+            [-3.668, 40.380],
+            [-3.668, 40.310]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "hortaleza",
+        "name": "Hortaleza",
+        "tipo": "interior",
+        "stroke": "#16a085",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#16a085",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.644, 40.445],
+            [-3.580, 40.445],
+            [-3.580, 40.465],
+            [-3.650, 40.465],
+            [-3.644, 40.445]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ciudad_lineal",
+        "name": "Ciudad Lineal",
+        "tipo": "interior",
+        "stroke": "#27ae60",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#27ae60",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.648, 40.428],
+            [-3.580, 40.428],
+            [-3.580, 40.445],
+            [-3.644, 40.445],
+            [-3.656, 40.442],
+            [-3.648, 40.428]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "san_blas",
+        "name": "San Blas - Canillejas",
+        "tipo": "interior",
+        "stroke": "#2980b9",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#2980b9",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.655, 40.404],
+            [-3.580, 40.404],
+            [-3.580, 40.428],
+            [-3.648, 40.428],
+            [-3.652, 40.413],
+            [-3.655, 40.404]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "moratalaz",
+        "name": "Moratalaz",
+        "tipo": "interior",
+        "stroke": "#8e44ad",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#8e44ad",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.668, 40.380],
+            [-3.580, 40.380],
+            [-3.580, 40.404],
+            [-3.655, 40.404],
+            [-3.668, 40.400],
+            [-3.668, 40.380]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "carabanchel_latina",
+        "name": "Carabanchel - Latina Sur",
+        "tipo": "interior",
+        "stroke": "#d35400",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#d35400",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.820, 40.310],
+            [-3.760, 40.310],
+            [-3.760, 40.395],
+            [-3.820, 40.395],
+            [-3.820, 40.310]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "retiro",
+        "name": "Zona Retiro",
+        "tipo": "interior",
+        "stroke": "#e74c3c",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#e74c3c",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.688, 40.404],
+            [-3.668, 40.404],
+            [-3.668, 40.426],
+            [-3.688, 40.426],
+            [-3.688, 40.404]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gran_via",
+        "name": "Gran Vía",
+        "tipo": "interior",
+        "stroke": "#e67e22",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#e67e22",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.710, 40.4205],
+            [-3.698, 40.4205],
+            [-3.695, 40.423],
+            [-3.710, 40.423],
+            [-3.710, 40.4205]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "plaza_castilla",
+        "name": "Plaza de Castilla",
+        "tipo": "interior",
+        "stroke": "#f1c40f",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#f1c40f",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.710, 40.465],
+            [-3.660, 40.465],
+            [-3.660, 40.490],
+            [-3.710, 40.490],
+            [-3.710, 40.465]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "sol_callao",
+        "name": "Sol / Callao (Centro Histórico)",
+        "tipo": "interior",
+        "stroke": "#2ecc71",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#2ecc71",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.708, 40.414],
+            [-3.698, 40.414],
+            [-3.698, 40.4205],
+            [-3.708, 40.4205],
+            [-3.708, 40.414]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "atocha",
+        "name": "Zona Atocha",
+        "tipo": "interior",
+        "stroke": "#1abc9c",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#1abc9c",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.700, 40.404],
+            [-3.688, 40.404],
+            [-3.688, 40.414],
+            [-3.700, 40.414],
+            [-3.700, 40.404]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bernabeu",
+        "name": "Zona Bernabéu",
+        "tipo": "interior",
+        "stroke": "#3498db",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#3498db",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.668, 40.445],
+            [-3.660, 40.445],
+            [-3.660, 40.465],
+            [-3.690, 40.465],
+            [-3.690, 40.446],
+            [-3.668, 40.445]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cibeles",
+        "name": "Zona Cibeles",
+        "tipo": "interior",
+        "stroke": "#9b59b6",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#9b59b6",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.698, 40.414],
+            [-3.688, 40.414],
+            [-3.688, 40.426],
+            [-3.695, 40.426],
+            [-3.695, 40.423],
+            [-3.698, 40.4205],
+            [-3.698, 40.414]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ciudad_universitaria",
+        "name": "Ciudad Universitaria",
+        "tipo": "interior",
+        "stroke": "#e91e63",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#e91e63",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.710, 40.446],
+            [-3.710, 40.465],
+            [-3.720, 40.466],
+            [-3.740, 40.456],
+            [-3.732, 40.453],
+            [-3.710, 40.446]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "moncloa",
+        "name": "Moncloa - Argüelles",
+        "tipo": "interior",
+        "stroke": "#ff5722",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#ff5722",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.740, 40.414],
+            [-3.715, 40.414],
+            [-3.715, 40.423],
+            [-3.710, 40.4205],
+            [-3.710, 40.423],
+            [-3.710, 40.430],
+            [-3.710, 40.446],
+            [-3.732, 40.453],
+            [-3.738, 40.440],
+            [-3.740, 40.414]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "azca",
+        "name": "AZCA - Nuevos Ministerios",
+        "tipo": "interior",
+        "stroke": "#795548",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#795548",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.710, 40.446],
+            [-3.690, 40.446],
+            [-3.690, 40.465],
+            [-3.710, 40.465],
+            [-3.710, 40.446]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "malasana",
+        "name": "Malasaña - Tribunal",
+        "tipo": "interior",
+        "stroke": "#607d8b",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#607d8b",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.710, 40.423],
+            [-3.695, 40.423],
+            [-3.695, 40.430],
+            [-3.710, 40.430],
+            [-3.710, 40.423]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "chamberi",
+        "name": "Chamberí",
+        "tipo": "interior",
+        "stroke": "#8bc34a",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#8bc34a",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.710, 40.430],
+            [-3.695, 40.430],
+            [-3.690, 40.430],
+            [-3.690, 40.446],
+            [-3.710, 40.446],
+            [-3.710, 40.430]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "palacio_real",
+        "name": "Palacio Real - Ópera",
+        "tipo": "interior",
+        "stroke": "#00bcd4",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#00bcd4",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.715, 40.414],
+            [-3.708, 40.414],
+            [-3.708, 40.4205],
+            [-3.710, 40.4205],
+            [-3.715, 40.423],
+            [-3.715, 40.414]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "lavapies",
+        "name": "Lavapiés - Embajadores",
+        "tipo": "interior",
+        "stroke": "#ff9800",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#ff9800",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.715, 40.397],
+            [-3.700, 40.397],
+            [-3.700, 40.414],
+            [-3.715, 40.414],
+            [-3.715, 40.397]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "barrio_salamanca",
+        "name": "Barrio de Salamanca",
+        "tipo": "interior",
+        "stroke": "#673ab7",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#673ab7",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.695, 40.426],
+            [-3.668, 40.426],
+            [-3.668, 40.445],
+            [-3.690, 40.446],
+            [-3.690, 40.430],
+            [-3.695, 40.430],
+            [-3.695, 40.426]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "arganzuela",
+        "name": "Arganzuela",
+        "tipo": "interior",
+        "stroke": "#c0392b",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#c0392b",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.728, 40.385],
+            [-3.698, 40.385],
+            [-3.698, 40.397],
+            [-3.715, 40.397],
+            [-3.715, 40.414],
+            [-3.740, 40.414],
+            [-3.738, 40.406],
+            [-3.744, 40.398],
+            [-3.728, 40.385]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ventas_pueblo_nuevo",
+        "name": "Ventas - Pueblo Nuevo",
+        "tipo": "interior",
+        "stroke": "#2c3e50",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#2c3e50",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.668, 40.404],
+            [-3.655, 40.404],
+            [-3.648, 40.428],
+            [-3.656, 40.442],
+            [-3.660, 40.445],
+            [-3.668, 40.445],
+            [-3.668, 40.426],
+            [-3.668, 40.404]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "retiro_sur",
+        "name": "Retiro Sur - Pacífico",
+        "tipo": "interior",
+        "stroke": "#e67e22",
+        "stroke-width": 2,
+        "stroke-opacity": 1,
+        "fill": "#e67e22",
+        "fill-opacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.698, 40.385],
+            [-3.668, 40.400],
+            [-3.668, 40.404],
+            [-3.688, 40.404],
+            [-3.700, 40.397],
+            [-3.698, 40.397],
+            [-3.698, 40.385]
+          ]
+        ]
+      }
+    }
+  ]
+}

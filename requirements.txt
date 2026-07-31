@@ -1,0 +1,25 @@
+fastapi
+uvicorn
+duckdb
+chromadb
+python-dotenv
+requests
+python-dateutil
+huggingface_hub
+sentence-transformers
+pandas
+geopandas
+shapely
+folium
+reportlab
+beautifulsoup4
+
+# LangChain integration (structured output + LCEL pipelines)
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+pydantic>=2.9.0
+
+# Optional — LangSmith tracing. Without an API key set this is a no-op;
+# tracing is disabled and no network calls are made.
+langsmith>=0.1.100

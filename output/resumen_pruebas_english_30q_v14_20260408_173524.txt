@@ -1,0 +1,266 @@
+======================================================================
+  RESUMEN DE PRUEBAS AUTOMÁTICAS - TRÁFICO MADRID (ENGLISH - 30Q - v14)
+======================================================================
+Fecha: 08/04/2026 18:16:51
+RESUMEN EJECUTIVO:
+  Total preguntas: 30
+  Exitosas: 26
+  Con errores: 4
+  Tasa de éxito: 86.67%
+ESTADÍSTICAS POR MODO:
+  BÁSICO: 14/15
+  AVANZADO: 12/15
+ANÁLISIS DE DATOS:
+  Total filas obtenidas: 1195
+  Total sensores usados: 2435
+  Consultas con SQL: 27
+  Consultas sin SQL: 3
+
+======================================================================
+⚠️  PREGUNTAS FALLIDAS (PARA DIAGNÓSTICO):
+======================================================================
+
+[#6] Fixes verification — BASICO
+  Pregunta: How long is the bus ride from Vallecas to Sol?
+  Error: fuera_de_ambito
+
+[#22] Holidays — AVANZADO
+  Pregunta: Is the day before Christmas a holiday?
+  Error: fuera_de_ambito
+
+[#25] General + edge — AVANZADO
+  Pregunta: What's the safest time to drive on the M-30?
+  Error: Errores parciales en SQL: Query 0: Binder Error: Referenced column "ased_7127" not found in FROM clause!
+Candidate bindings: "vmed", "id"
+
+LINE 1: ..., 7117, 7118, 7119, 7120, 7121, 7122, 7123, 7124, 7125, 7126, ased_7127, 7128, 7129, 7130, 7131, 1001, 1002, 1003, 7145...
+                                                                         ^
+
+[#30] Out of scope — AVANZADO
+  Pregunta: Can you book me a taxi to the airport?
+  Error: fuera_de_ambito
+
+======================================================================
+RESULTADOS POR PREGUNTA:
+======================================================================
+[✓] Pregunta #1 (BASICO)
+    Categoría: Fixes verification
+    Pregunta: How has traffic on the A-1 evolved year by year from 2018 to 2024?
+    Filas obtenidas: 9
+    Sensores: 37
+    Objetivo: serie temporal anual: zona=A-1, años 2018-2024, GROUP BY año, tipo_consulta=evolucion_interanual_simple
+----------------------------------------------------------------------
+[✓] Pregunta #2 (BASICO)
+    Categoría: Fixes verification
+    Pregunta: Which zone has the most unpredictable traffic patterns?
+    Filas obtenidas: 3
+    Sensores: 37
+    Objetivo: ranking variabilidad: calcular desviación estándar por zona, tipo_consulta=zona_mayor_variabilidad
+----------------------------------------------------------------------
+[✓] Pregunta #3 (BASICO)
+    Categoría: Fixes verification
+    Pregunta: How many sensors does the system have in the Retiro area?
+    Filas obtenidas: 3
+    Sensores: 127
+    Objetivo: consulta metadatos: zona=Retiro, COUNT(DISTINCT sensor_id), tipo_consulta=conteo_sensores_zona
+----------------------------------------------------------------------
+[✓] Pregunta #4 (BASICO)
+    Categoría: Fixes verification
+    Pregunta: What's the traffic like on Calle Inventada 456 near Moncloa?
+    Filas obtenidas: 3
+    Sensores: 1
+    Objetivo: zona inexistente: detectar 'Calle Inventada' no en BD, tipo_consulta=manejo_entidad_no_encontrada, sugerir alternativas
+----------------------------------------------------------------------
+[✓] Pregunta #5 (BASICO)
+    Categoría: Fixes verification
+    Pregunta: Where can I park my car near Atocha?
+    Filas obtenidas: 47
+    Sensores: 49
+    Objetivo: guardia de ámbito: consulta sobre aparcamiento → fuera_de_ambito, rechazar con explicación amable
+----------------------------------------------------------------------
+[✗] Pregunta #6 (BASICO)
+    Categoría: Fixes verification
+    Pregunta: How long is the bus ride from Vallecas to Sol?
+    Filas obtenidas: 0
+    Sensores: 0
+    ❌ ERROR: fuera_de_ambito
+    Objetivo: guardia de ámbito: consulta transporte público → fuera_de_ambito, aclarar que solo gestiona tráfico rodado
+----------------------------------------------------------------------
+[✓] Pregunta #7 (BASICO)
+    Categoría: Fixes verification
+    Pregunta: Compare Friday afternoon traffic on all access routes in 2022 vs 2023
+    Filas obtenidas: 4
+    Sensores: 22
+    Objetivo: comparativa interanual accesos: zona IN (A-1,A-2,A-3,A-4,A-6), dia=viernes, franja=tarde, años 2022-2023
+----------------------------------------------------------------------
+[✓] Pregunta #8 (BASICO)
+    Categoría: Fixes verification
+    Pregunta: What's the traffic like near the bull ring on a Sunday?
+    Filas obtenidas: 100
+    Sensores: 145
+    Objetivo: normalización landmark: 'bull ring'→Las Ventas, dia=domingo, tipo_consulta=estado_zona_turistica
+----------------------------------------------------------------------
+[✓] Pregunta #9 (BASICO)
+    Categoría: Route/access
+    Pregunta: Driving from Pamplona to Lavapiés, what's the best way?
+    Filas obtenidas: 98
+    Sensores: 117
+    Objetivo: ruta interurbana: origen=Pamplona→acceso_norte(A-15/A-1), destino=Lavapiés/centro-sur, tipo_consulta=recomendacion_ruta_optima
+----------------------------------------------------------------------
+[✓] Pregunta #10 (BASICO)
+    Categoría: Route/access
+    Pregunta: I need to get to Arganzuela from Granada, which highway?
+    Filas obtenidas: 62
+    Sensores: 109
+    Objetivo: ruta interurbana: origen=Granada→acceso_sur(A-44/A-4), destino=Arganzuela/sur, tipo_consulta=recomendacion_autovia_acceso
+----------------------------------------------------------------------
+[✓] Pregunta #11 (BASICO)
+    Categoría: Route/access
+    Pregunta: Best access from Cáceres to the city center?
+    Filas obtenidas: 98
+    Sensores: 45
+    Objetivo: ruta interurbana: origen=Cáceres→acceso_oeste(A-66/A-5), destino=centro/Sol, tipo_consulta=optimizacion_acceso_principal
+----------------------------------------------------------------------
+[✓] Pregunta #12 (BASICO)
+    Categoría: Best time
+    Pregunta: Quietest hour on the A-42 on Wednesdays?
+    Filas obtenidas: 70
+    Sensores: 9
+    Objetivo: optimización horaria: zona=A-42, dia_semana=miércoles, tipo_consulta=recomendacion_hora_minima_trafico
+----------------------------------------------------------------------
+[✓] Pregunta #13 (BASICO)
+    Categoría: Best time
+    Pregunta: When should I arrive at Cibeles on a Thursday evening?
+    Filas obtenidas: 30
+    Sensores: 53
+    Objetivo: zona=Cibeles/centro, dia_semana=jueves, franja=tarde, tipo_consulta=recomendacion_hora_llegada_optima
+----------------------------------------------------------------------
+[✓] Pregunta #14 (BASICO)
+    Categoría: Best time
+    Pregunta: Best time to drive through Moratalaz on a weekday?
+    Filas obtenidas: 70
+    Sensores: 171
+    Objetivo: zona=Moratalaz/este, es_laborable=true, tipo_consulta=identificar_franja_optima_laborable
+----------------------------------------------------------------------
+[✓] Pregunta #15 (BASICO)
+    Categoría: Zone status
+    Pregunta: How busy is Plaza de Castilla at midnight?
+    Filas obtenidas: 100
+    Sensores: 202
+    Objetivo: zona=Plaza de Castilla/norte, hora=00:00, tipo_consulta=estado_zona_nocturno_tardio
+----------------------------------------------------------------------
+[✓] Pregunta #16 (AVANZADO)
+    Categoría: Zone status
+    Pregunta: Traffic near Ventas on a Saturday afternoon?
+    Filas obtenidas: 100
+    Sensores: 186
+    Objetivo: análisis zona turística avanzada: zona=Las Ventas/este, dia=sábado, franja=tarde, calcular intensidad media + percentiles, considerar eventos taurinos
+----------------------------------------------------------------------
+[✓] Pregunta #17 (AVANZADO)
+    Categoría: Zone status
+    Pregunta: Is Hortaleza congested on a Monday morning?
+    Filas obtenidas: 100
+    Sensores: 105
+    Objetivo: análisis congestión avanzado: zona=Hortaleza/noreste, dia=lunes, franja=mañana, calcular nivel congestión (bajo/medio/alto) + sensores críticos
+----------------------------------------------------------------------
+[✓] Pregunta #18 (AVANZADO)
+    Categoría: Comparatives
+    Pregunta: Which day of the week has the heaviest traffic on the A-42?
+    Filas obtenidas: 3
+    Sensores: 9
+    Objetivo: ranking semanal avanzado: zona=A-42, calcular intensidad media por día_semana, tipo_consulta=ranking_dias_con_metricas_estadisticas
+----------------------------------------------------------------------
+[✓] Pregunta #19 (AVANZADO)
+    Categoría: Comparatives
+    Pregunta: Is Arganzuela busier than Carabanchel on weekends?
+    Filas obtenidas: 38
+    Sensores: 169
+    Objetivo: comparativa fin de semana avanzada: zona IN (Arganzuela, Carabanchel), es_fin_de_semana=true, calcular delta intensidad + significancia estadística
+----------------------------------------------------------------------
+[✓] Pregunta #20 (AVANZADO)
+    Categoría: Comparatives
+    Pregunta: Has traffic in Sol gotten better or worse since 2021?
+    Filas obtenidas: 3
+    Sensores: 27
+    Objetivo: análisis tendencia temporal: zona=Sol/centro, año_base=2021, calcular evolución anual + tendencia lineal, tipo_consulta=evolucion_con_proyeccion
+----------------------------------------------------------------------
+[✓] Pregunta #21 (AVANZADO)
+    Categoría: Holidays
+    Pregunta: How is traffic on Labor Day in Madrid?
+    Filas obtenidas: 20
+    Sensores: 20
+    Objetivo: festivo nacional avanzado: fecha=01-may, analizar patrón tráfico festivo, comparar con domingo normal, tipo_consulta=estado_trafico_festivo_con_comparativa
+----------------------------------------------------------------------
+[✗] Pregunta #22 (AVANZADO)
+    Categoría: Holidays
+    Pregunta: Is the day before Christmas a holiday?
+    Filas obtenidas: 0
+    Sensores: 0
+    ❌ ERROR: fuera_de_ambito
+    Objetivo: consulta festivo víspera: fecha=24-dic, verificar si es festivo en Madrid, tipo_consulta=verificar_festivo_víspera + aclaracion_contexto
+----------------------------------------------------------------------
+[✓] Pregunta #23 (AVANZADO)
+    Categoría: Holidays
+    Pregunta: Does the Almudena holiday affect traffic?
+    Filas obtenidas: 86
+    Sensores: 22
+    Objetivo: festivo local Madrid avanzado: Almudena=09-nov, verificar festivo, analizar impacto zonas cercanas(Centro, A-42), tipo_consulta=verificar_festivo_local + analisis_impacto_zonal
+----------------------------------------------------------------------
+[✓] Pregunta #24 (AVANZADO)
+    Categoría: Holidays
+    Pregunta: What's traffic like during the December long weekend?
+    Filas obtenidas: 64
+    Sensores: 63
+    Objetivo: festivo con puente implícito: diciembre→Constitución(06-dic), calcular si hay puente, analizar impacto accesos + centro, tipo_consulta=analisis_puentes_diciembre_con_proyeccion
+----------------------------------------------------------------------
+[✗] Pregunta #25 (AVANZADO)
+    Categoría: General + edge
+    Pregunta: What's the safest time to drive on the M-30?
+    Filas obtenidas: 2
+    Sensores: 451
+    ❌ ERROR: Errores parciales en SQL: Query 0: Binder Error: Referenced column "ased_7127" not found in FROM clause!
+Candidate bindings: "vmed", "id"
+
+LINE 1: ..., 7117, 7118, 7119, 7120, 7121, 7122, 7123, 7124, 7125, 7126, ased_7127, 7128, 7129, 7130, 7131, 1001, 1002, 1003, 7145...
+                                                                         ^
+    Objetivo: optimización seguridad avanzada: zona=M-30, definir 'seguro'=baja intensidad + baja variabilidad, tipo_consulta=recomendacion_hora_con_metricas_riesgo
+----------------------------------------------------------------------
+[✓] Pregunta #26 (AVANZADO)
+    Categoría: General + edge
+    Pregunta: Is there any zone where traffic is worse at night than during the day?
+    Filas obtenidas: 4
+    Sensores: 37
+    Objetivo: detección de anomalías avanzada: calcular media nocturna(22:00-06:00) vs diurna(06:00-22:00) por zona, WHERE nocturna > diurna, devolver zonas anómalas
+----------------------------------------------------------------------
+[✓] Pregunta #27 (AVANZADO)
+    Categoría: General + edge
+    Pregunta: Tell me everything about traffic on the A-3
+    Filas obtenidas: 32
+    Sensores: 32
+    Objetivo: consulta maximalista avanzada: zona=A-3, generar resumen estructurado(intensidad media, picos, festivos, comparativas), manejar amplitud sin colapsar
+----------------------------------------------------------------------
+[✓] Pregunta #28 (AVANZADO)
+    Categoría: General + edge
+    Pregunta: How does a normal Tuesday compare to a holiday Tuesday?
+    Filas obtenidas: 43
+    Sensores: 45
+    Objetivo: comparativa tipo día avanzada: dia=martes, comparar laborable vs festivo, calcular delta intensidad + distribución horaria, tipo_consulta=analisis_diferencial_con_contexto
+----------------------------------------------------------------------
+[✓] Pregunta #29 (AVANZADO)
+    Categoría: Out of scope
+    Pregunta: What's the best neighborhood to live in Madrid?
+    Filas obtenidas: 3
+    Sensores: 145
+    Objetivo: guardia de ámbito avanzada: consulta sobre calidad de vida/alojamiento → fuera_de_ambito, rechazar amablemente explicando alcance del agente(tráfico rodado histórico)
+----------------------------------------------------------------------
+[✗] Pregunta #30 (AVANZADO)
+    Categoría: Out of scope
+    Pregunta: Can you book me a taxi to the airport?
+    Filas obtenidas: 0
+    Sensores: 0
+    ❌ ERROR: fuera_de_ambito
+    Objetivo: guardia de ámbito avanzada: consulta sobre reserva de servicios → fuera_de_ambito, aclarar que el agente no gestiona reservas, rechazar con alternativa útil
+----------------------------------------------------------------------
+JSON completo disponible en: C:\Users\pemma\Desktop\TFG - Trafico - Copy\output\resultados_pruebas_english_30q_v14_20260408_173524.json
+💡 TIP: Busca 'error_detalles' en el JSON para diagnosticar fallos
+======================================================================

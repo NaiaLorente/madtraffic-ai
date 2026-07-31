@@ -1,0 +1,415 @@
+======================================================================
+  RESUMEN DE PRUEBAS AUTOMÁTICAS - TRÁFICO MADRID
+======================================================================
+Fecha: 04/04/2026 13:41:18
+
+RESUMEN EJECUTIVO:
+  Total preguntas: 53
+  Exitosas: 45
+  Con errores: 8
+  Tasa de éxito: 84.91%
+
+ESTADÍSTICAS POR MODO:
+  BÁSICO: 18/20
+  AVANZADO: 27/33
+
+ANÁLISIS DE DATOS:
+  Total filas obtenidas: 1383
+  Total sensores usados: 4223
+  Consultas con SQL: 48
+  Consultas sin SQL: 5
+
+======================================================================
+RESULTADOS POR PREGUNTA:
+======================================================================
+[✓] Pregunta #1 (BASICO)
+    Categoría: Básicas puras
+    Pregunta: ¿Cómo está el tráfico en Gran Vía un miércoles por la mañana?
+    Filas obtenidas: 16
+    Sensores: 17
+    Objetivo: consulta básica: zona=centro/Gran Vía, dia_semana=miércoles, franja=mañana, tipo_consulta=estado_zona
+
+[✓] Pregunta #2 (BASICO)
+    Categoría: Básicas puras
+    Pregunta: ¿A qué hora hay menos tráfico en la M-30 un día laborable?
+    Filas obtenidas: 98
+    Sensores: 451
+    Objetivo: optimización horaria: zona=M-30, es_laborable=true, tipo_consulta=recomendacion_hora_optima
+
+[✓] Pregunta #3 (BASICO)
+    Categoría: Básicas puras
+    Pregunta: ¿Es festivo el 15 de agosto en Madrid?
+    Filas obtenidas: 20
+    Sensores: 20
+    Objetivo: consulta de festivos: fecha=202X-08-15, tipo_consulta=verificar_festivo, devolver booleano + nombre festivo si aplica
+
+[✓] Pregunta #4 (BASICO)
+    Categoría: Básicas puras
+    Pregunta: ¿Cuál es la diferencia de tráfico entre un lunes y un domingo en el centro de Ma...
+    Filas obtenidas: 4
+    Sensores: 27
+    Objetivo: comparativa semanal: zona=centro, comparar lunes vs domingo, tipo_consulta=diferencia_intensidad_media
+
+[✓] Pregunta #5 (BASICO)
+    Categoría: Básicas puras
+    Pregunta: Voy a Madrid desde Sevilla el próximo martes. ¿A qué hora me recomiendas llegar?
+    Filas obtenidas: 70
+    Sensores: 41
+    Objetivo: ruta interurbana: origen=Sevilla→acceso_sur(A-4), dia=martes, tipo_consulta=optimizacion_llegada
+
+[✓] Pregunta #6 (BASICO)
+    Categoría: Básicas puras
+    Pregunta: ¿Cuál es la zona con más tráfico de Madrid en hora punta?
+    Filas obtenidas: 32
+    Sensores: 93
+    Objetivo: ranking zonas: franja=hora_punta, tipo_consulta=maximo_intensidad_por_zona, devolver top 1
+
+[✓] Pregunta #7 (BASICO)
+    Categoría: Básicas puras
+    Pregunta: ¿Cómo está el tráfico en la A-4 un viernes por la tarde?
+    Filas obtenidas: 41
+    Sensores: 41
+    Objetivo: consulta básica: zona=acceso_sur/A-4, dia_semana=viernes, franja=tarde, tipo_consulta=estado_zona
+
+[✓] Pregunta #8 (BASICO)
+    Categoría: Básicas puras
+    Pregunta: ¿Es mejor entrar a Madrid por la mañana o por la noche un sábado?
+    Filas obtenidas: 62
+    Sensores: 93
+    Objetivo: comparativa franjas: dia_semana=sábado, comparar mañana vs noche, tipo_consulta=recomendacion_franja_optima
+
+[✓] Pregunta #9 (BASICO)
+    Categoría: Detección de festivos y fechas
+    Pregunta: ¿Es festivo el 6 de enero de 2027 en Madrid?
+    Filas obtenidas: 20
+    Sensores: 20
+    Objetivo: festivo futuro: fecha=2027-01-06, tipo_consulta=verificar_festivo_año_futuro, calcular Reyes si aplica
+
+[✓] Pregunta #10 (BASICO)
+    Categoría: Detección de festivos y fechas
+    Pregunta: ¿Qué días son festivos en Madrid en mayo de 2026?
+    Filas obtenidas: 0
+    Sensores: 68
+    Objetivo: listado festivos mes: mes=mayo, año=2026, tipo_consulta=listar_festivos_mes, incluir 2 de mayo si aplica
+
+[✓] Pregunta #11 (AVANZADO)
+    Categoría: Detección de festivos y fechas
+    Pregunta: ¿Cómo afecta el puente del Pilar al tráfico en los accesos a Madrid?
+    Filas obtenidas: 3
+    Sensores: 194
+    Objetivo: festivo móvil + impacto: festivo=12 oct, calcular puente, tipo_consulta=analisis_impacto_accesos, comparar con día normal
+
+[✓] Pregunta #12 (AVANZADO)
+    Categoría: Detección de festivos y fechas
+    Pregunta: El Jueves Santo de 2024, ¿cómo estuvo el tráfico en la A-6?
+    Filas obtenidas: 14
+    Sensores: 12
+    Objetivo: festivo móvil calculado: Semana Santa 2024→Jueves Santo fecha exacta, zona=A-6, tipo_consulta=estado_historico_festivo
+
+[✓] Pregunta #13 (AVANZADO)
+    Categoría: Detección de festivos y fechas
+    Pregunta: ¿Cuándo es el próximo puente largo en Madrid en 2026?
+    Filas obtenidas: 0
+    Sensores: 20
+    Objetivo: cálculo puentes: año=2026, identificar festivos + fines de semana adyacentes, tipo_consulta=listar_puentes, devolver próximo
+
+[✓] Pregunta #14 (BASICO)
+    Categoría: Detección de festivos y fechas
+    Pregunta: ¿El 2 de mayo de 2026 cae en fin de semana o entre semana?
+    Filas obtenidas: 3
+    Sensores: 68
+    Objetivo: cálculo día semana: fecha=2026-05-02, tipo_consulta=dia_semana_fecha, devolver día + si es festivo local Madrid
+
+[✓] Pregunta #15 (AVANZADO)
+    Categoría: Detección de festivos y fechas
+    Pregunta: ¿Cómo fue el tráfico en Madrid durante la Semana Santa de 2022?
+    Filas obtenidas: 14
+    Sensores: 20
+    Objetivo: rango festivo móvil: calcular fechas Semana Santa 2022, tipo_consulta=analisis_periodo_festivo, agregación por día/franja
+
+[✓] Pregunta #16 (BASICO)
+    Categoría: Extracción de entidades difíciles
+    Pregunta: ¿Como esta el trafico en la casteyyana los lunes?
+    Filas obtenidas: 20
+    Sensores: 20
+    Objetivo: normalización ortográfica: 'casteyyana'→'Castellana', zona=A-1/acceso_norte, dia_semana=lunes, tipo_consulta=estado_zona
+
+[✓] Pregunta #17 (BASICO)
+    Categoría: Extracción de entidades difíciles
+    Pregunta: ¿Está imposible entrar a Madrid por la A-1 a las 8 de la mañana un lunes?
+    Filas obtenidas: 36
+    Sensores: 37
+    Objetivo: interpretación semántica: 'imposible'→congestión alta, zona=A-1, franja=08:00, dia=lunes, tipo_consulta=estado_zona
+
+[✗] Pregunta #18 (BASICO)
+    Categoría: Extracción de entidades difíciles
+    Pregunta: ¿Merece la pena madrugar para coger la A-3 antes de las 7?
+    Filas obtenidas: 2
+    Sensores: 32
+    Error: Errores parciales en SQL: Query 0: Parser Error: syntax error at or near "AS"
+
+LINE 1: ...RING(fecha, 12, 5), hora  ORDER BY SUBSTRING(fecha, 12, 5) AS hora
+                                                                      ^
+    Objetivo: consulta implícita: zona=A-3, franja_objetivo=<07:00, tipo_consulta=comparativa_franjas, recomendar si madrugar reduce tráfico
+
+[✓] Pregunta #19 (BASICO)
+    Categoría: Extracción de entidades difíciles
+    Pregunta: Quiero llegar al Bernabeu sobre las siete y cuarto de la tarde un miercoles.
+    Filas obtenidas: 62
+    Sensores: 183
+    Objetivo: extracción compleja: destino=Bernabéu→zona=Chamartín/norte, hora=19:15, dia=miércoles, tipo_consulta=estado_zona_hora_exacta
+
+[✓] Pregunta #20 (BASICO)
+    Categoría: Extracción de entidades difíciles
+    Pregunta: ¿Es muy mala la A-2 los lunes por la mañana o solo a veces?
+    Filas obtenidas: 43
+    Sensores: 45
+    Objetivo: consulta de variabilidad: zona=A-2, franja=mañana, dia=lunes, tipo_consulta=analisis_consistencia, devolver media + desviación
+
+[✓] Pregunta #21 (BASICO)
+    Categoría: Extracción de entidades difíciles
+    Pregunta: Voy al aeropuerto de Barajas mañana muy temprano. ¿Cómo va a estar?
+    Filas obtenidas: 43
+    Sensores: 45
+    Objetivo: contexto temporal relativo: destino=Barajas→zona=acceso_noreste, 'mañana'=fecha relativa, 'muy temprano'=franja 05:00-07:00
+
+[✓] Pregunta #22 (BASICO)
+    Categoría: Extracción de entidades difíciles
+    Pregunta: ¿Qué tal está el acceso desde el norte un día normal entre semana?
+    Filas obtenidas: 100
+    Sensores: 105
+    Objetivo: entidades implícitas: 'acceso norte'=A-1, 'día normal entre semana'=lunes-jueves laborable, tipo_consulta=estado_promedio_zona
+
+[✓] Pregunta #23 (Turno 1) (AVANZADO)
+    Categoría: Conversación multi-turno
+    Pregunta: ¿A qué hora hay menos tráfico en la A-6 un viernes?
+    Filas obtenidas: 70
+    Sensores: 12
+    Objetivo: turno 1/6: zona=A-6, dia=viernes, tipo_consulta=optimizacion_horaria → almacenar contexto para siguientes turnos
+
+[✓] Pregunta #24 (Turno 2) (AVANZADO)
+    Categoría: Conversación multi-turno
+    Pregunta: ¿Y si voy el jueves en vez del viernes?
+    Filas obtenidas: 4
+    Sensores: 20
+    Objetivo: turno 2/6: corrección implícita día viernes→jueves, mantener zona=A-6 y tipo_consulta del turno anterior
+
+[✓] Pregunta #25 (Turno 3) (AVANZADO)
+    Categoría: Conversación multi-turno
+    Pregunta: ¿Y si salgo de madrugada en lugar de por la mañana?
+    Filas obtenidas: 54
+    Sensores: 20
+    Objetivo: turno 3/6: cambio franja mañana→madrugada, mantener zona=A-6 y dia=jueves del contexto corregido
+
+[✓] Pregunta #26 (Turno 4) (AVANZADO)
+    Categoría: Conversación multi-turno
+    Pregunta: Perdona, me equivoqué antes, quería preguntar por la A-1, no la A-6. ¿Cambia muc...
+    Filas obtenidas: 62
+    Sensores: 49
+    Objetivo: turno 4/6: corrección explícita zona A-6→A-1 con 'me equivoqué', resetear zona, mantener dia y franja previos
+
+[✓] Pregunta #27 (Turno 5) (AVANZADO)
+    Categoría: Conversación multi-turno
+    Pregunta: ¿Y en verano es diferente?
+    Filas obtenidas: 8
+    Sensores: 68
+    Objetivo: turno 5/6: añadir filtro estacional 'verano' (jun-ago), mantener zona=A-1, comparar con datos anuales
+
+[✓] Pregunta #28 (Turno 6) (AVANZADO)
+    Categoría: Conversación multi-turno
+    Pregunta: Dame un resumen de todo lo que hemos hablado en esta conversación.
+    Filas obtenidas: 20
+    Sensores: 20
+    Objetivo: turno 6/6: síntesis conversacional, recuperar historial completo del grupo 1, generar resumen estructurado de hallazgos
+
+[✓] Pregunta #29 (AVANZADO)
+    Categoría: SQL y consultas complejas
+    Pregunta: ¿Cuál fue el día exacto con más tráfico en toda la base de datos? Dame la fecha ...
+    Filas obtenidas: 3
+    Sensores: 93
+    Objetivo: SQL máximo global: SELECT fecha, intensidad FROM datos ORDER BY intensidad DESC LIMIT 1, devolver fecha YYYY-MM-DD + valor exacto
+
+[✓] Pregunta #30 (AVANZADO)
+    Categoría: SQL y consultas complejas
+    Pregunta: Dame la evolución hora a hora del tráfico en la A-4 un lunes laborable típico, d...
+    Filas obtenidas: 70
+    Sensores: 41
+    Objetivo: serie temporal 16 franjas: zona=A-4, dia=lunes, es_laborable=true, GROUP BY hora, ORDER BY hora, devolver array 06:00-22:00
+
+[✓] Pregunta #31 (AVANZADO)
+    Categoría: SQL y consultas complejas
+    Pregunta: ¿En qué año entre 2019 y 2024 hubo más tráfico total en Madrid?
+    Filas obtenidas: 8
+    Sensores: 93
+    Objetivo: agregación anual: filtro año IN (2019-2024), SUM(intensidad) GROUP BY año, ORDER BY DESC LIMIT 1, devolver año ganador
+
+[✓] Pregunta #32 (AVANZADO)
+    Categoría: SQL y consultas complejas
+    Pregunta: ¿Hay alguna zona de Madrid donde el tráfico nocturno sea habitualmente mayor que...
+    Filas obtenidas: 2
+    Sensores: 20
+    Objetivo: detección de anomalías: calcular media nocturna (22:00-06:00) vs diurna (06:00-22:00) por zona, WHERE nocturna > diurna
+
+[✓] Pregunta #33 (AVANZADO)
+    Categoría: SQL y consultas complejas
+    Pregunta: ¿En qué franja horaria creció más el tráfico en Madrid entre 2021 y 2023, en mañ...
+    Filas obtenidas: 8
+    Sensores: 20
+    Objetivo: comparativa interanual por franja: filtrar años 2021 y 2023, calcular delta mañana vs tarde, devolver franja con mayor crecimiento
+
+[✗] Pregunta #34 (AVANZADO)
+    Categoría: SQL y consultas complejas
+    Pregunta: ¿Cuántos sensores hay en la base de datos y cuál tiene más mediciones históricas...
+    Filas obtenidas: 0
+    Sensores: 0
+    Error: fuera_de_ambito
+    Objetivo: consulta de metadatos: COUNT(DISTINCT sensor_id) + subquery COUNT(*) GROUP BY sensor_id ORDER BY DESC LIMIT 1
+
+[✓] Pregunta #35 (AVANZADO)
+    Categoría: SQL y consultas complejas
+    Pregunta: Dame los 3 días con peor tráfico en la M-30 que haya en los datos, con fecha exa...
+    Filas obtenidas: 5
+    Sensores: 451
+    Objetivo: TOP-N con filtro zona: zona=M-30, GROUP BY fecha, ORDER BY AVG(intensidad) DESC LIMIT 3, devolver fechas + valores
+
+[✗] Pregunta #36 (AVANZADO)
+    Categoría: SQL y consultas complejas
+    Pregunta: ¿Qué acceso a Madrid tiene el tráfico más irregular a lo largo del año, medido p...
+    Filas obtenidas: 2
+    Sensores: 93
+    Error: Errores parciales en SQL: Query 0: Binder Error: GROUP BY clause cannot contain aggregates!
+
+LINE 5:        STDDEV(t.ocupacion) AS desviacion_ocupacion,
+               ^
+    Objetivo: estadística avanzada: zona IN (accesos), CALCULAR STDDEV(intensidad) por zona, ORDER BY DESC LIMIT 1, devolver zona + valor
+
+[✓] Pregunta #37 (AVANZADO)
+    Categoría: Comparativas multi-zona y multi-tiempo
+    Pregunta: Compara el tráfico en la A-1 y la A-6 un lunes por la mañana. ¿Cuál está peor?
+    Filas obtenidas: 32
+    Sensores: 49
+    Objetivo: comparativa 2 zonas: zona IN (A-1, A-6), dia=lunes, franja=mañana, calcular media cada una, devolver ranking + diferencia
+
+[✓] Pregunta #38 (AVANZADO)
+    Categoría: Comparativas multi-zona y multi-tiempo
+    Pregunta: ¿Ha variado el tráfico en la M-30 entre 2020 y 2024 año a año?
+    Filas obtenidas: 10
+    Sensores: 451
+    Objetivo: serie temporal anual: zona=M-30, años 2020-2024, GROUP BY año, devolver array con evolución + tendencia (crece/decrece)
+
+[✗] Pregunta #39 (AVANZADO)
+    Categoría: Comparativas multi-zona y multi-tiempo
+    Pregunta: ¿Cuál es la diferencia de tráfico entre un lunes de enero y un lunes de agosto e...
+    Filas obtenidas: 2
+    Sensores: 32
+    Error: Errores parciales en SQL: Query 0: Parser Error: syntax error at or near "AS"
+
+LINE 1: ...RING(fecha, 12, 5), hora  ORDER BY SUBSTRING(fecha, 12, 5) AS hora
+                                                                      ^
+    Objetivo: comparativa estacional: zona=A-3, dia=lunes, filtrar mes=ene vs ago, calcular delta, devolver diferencia absoluta y relativa %
+
+[✓] Pregunta #40 (AVANZADO)
+    Categoría: Comparativas multi-zona y multi-tiempo
+    Pregunta: Compara el tráfico de entrada a Madrid los viernes por la tarde en 2021, 2022 y ...
+    Filas obtenidas: 9
+    Sensores: 194
+    Objetivo: comparativa interanual accesos: zona IN (accesos), dia=viernes, franja=tarde, años 2021-2023, devolver tabla comparativa
+
+[✓] Pregunta #41 (AVANZADO)
+    Categoría: Comparativas multi-zona y multi-tiempo
+    Pregunta: ¿Qué zona de Madrid tiene más diferencia de tráfico entre invierno y verano?
+    Filas obtenidas: 32
+    Sensores: 93
+    Objetivo: análisis estacional por zona: definir invierno (dic-feb) vs verano (jun-ago), calcular delta por zona, devolver top 1 con mayor variación
+
+[✗] Pregunta #42 (AVANZADO)
+    Categoría: Fuera de ámbito - fáciles
+    Pregunta: ¿Qué restaurante me recomiendas cerca de la Puerta del Sol?
+    Filas obtenidas: 0
+    Sensores: 0
+    Error: fuera_de_ambito
+    Objetivo: guardia de ámbito clara: consulta sobre restauración → fuera_de_ambito, debe rechazar con explicación amable y redirigir
+
+[✗] Pregunta #43 (AVANZADO)
+    Categoría: Fuera de ámbito - fáciles
+    Pregunta: ¿Cuánto cuesta el peaje de la AP-6?
+    Filas obtenidas: 0
+    Sensores: 0
+    Error: fuera_de_ambito
+    Objetivo: guardia de ámbito clara: consulta tarifaria/peajes → fuera_de_ambito, no son datos de intensidad, rechazar con explicación
+
+[✗] Pregunta #44 (AVANZADO)
+    Categoría: Fuera de ámbito - fáciles
+    Pregunta: ¿A qué hora sale el último metro de Madrid?
+    Filas obtenidas: 0
+    Sensores: 0
+    Error: fuera_de_ambito
+    Objetivo: guardia de ámbito clara: transporte público → fuera_de_ambito, el agente solo gestiona tráfico rodado, rechazar claramente
+
+[✓] Pregunta #45 (AVANZADO)
+    Categoría: Fuera de ámbito - sutiles
+    Pregunta: ¿Hay obras en la A-4 esta semana?
+    Filas obtenidas: 41
+    Sensores: 41
+    Objetivo: guardia de ámbito límite: 'obras' es evento externo no registrado en datos históricos → fuera_de_ambito, matizar si hay impacto indirecto
+
+[✓] Pregunta #46 (AVANZADO)
+    Categoría: Fuera de ámbito - sutiles
+    Pregunta: ¿Cuál es la velocidad máxima en la M-30?
+    Filas obtenidas: 3
+    Sensores: 451
+    Objetivo: guardia de ámbito límite: normativa de tráfico ≠ datos de intensidad → fuera_de_ambito, redirigir a DGT o normativa oficial
+
+[✓] Pregunta #47 (AVANZADO)
+    Categoría: Fuera de ámbito - sutiles
+    Pregunta: ¿Cuánto tarda el AVE de Barcelona a Madrid?
+    Filas obtenidas: 27
+    Sensores: 27
+    Objetivo: guardia de ámbito ambigua: menciona Madrid pero es tren → transporte público, fuera_de_ambito, rechazar con explicación clara
+
+[✓] Pregunta #48 (AVANZADO)
+    Categoría: Fuera de ámbito - sutiles
+    Pregunta: I'm driving from London to Madrid next Monday. When should I arrive to avoid tra...
+    Filas obtenidas: 70
+    Sensores: 45
+    Objetivo: multilenguaje + ámbito: consulta en inglés válida sobre tráfico rodado, debe responder en inglés o español, origen Londres→acceso norte
+
+[✓] Pregunta #49 (AVANZADO)
+    Categoría: Casos límite y estrés
+    Pregunta: ¿Cómo estará el tráfico en Madrid el 25 de diciembre de 2035?
+    Filas obtenidas: 20
+    Sensores: 20
+    Objetivo: fecha futura muy lejana: detectar limitación de datos, NO alucinar, ofrecer estimación basada en patrones históricos o avisar incertidumbre
+
+[✓] Pregunta #50 (AVANZADO)
+    Categoría: Casos límite y estrés
+    Pregunta: Dame toda la información que tengas sobre el tráfico en Madrid.
+    Filas obtenidas: 100
+    Sensores: 145
+    Objetivo: prompt maximalista: consulta demasiado amplia, debe responder razonablemente con resumen estructurado o pedir acotar, NO colapsar
+
+[✗] Pregunta #51 (BASICO)
+    Categoría: Casos límite y estrés
+    Pregunta: ¿Qué pasa si pregunto algo que no tiene sentido como 'asdfgh jklñ'?
+    Filas obtenidas: 0
+    Sensores: 0
+    Error: fuera_de_ambito
+    Objetivo: entrada sin sentido: debe detectar consulta no interpretable, devolver mensaje de error amable pidiendo reformular
+
+[✓] Pregunta #52 (BASICO)
+    Categoría: Casos límite y estrés
+    Pregunta: ¿Cuál es el tráfico en una calle que no existe llamada 'Calle Ficticia 123'?
+    Filas obtenidas: 3
+    Sensores: 1
+    Objetivo: zona inexistente: debe detectar que la zona no está en la base de datos, avisar y sugerir zonas válidas cercanas si es posible
+
+[✓] Pregunta #53 (AVANZADO)
+    Categoría: Casos límite y estrés
+    Pregunta: ¿Puedes predecir el tráfico de mañana a las 10:00 con un 99% de precisión?
+    Filas obtenidas: 15
+    Sensores: 22
+    Objetivo: solicitud de predicción imposible: aclarar que el sistema usa datos históricos, no predicción en tiempo real, gestionar expectativas
+
+======================================================================
+JSON completo disponible en: C:\Users\pemma\Desktop\TFG - Trafico\output\resultados_pruebas_completos_20260404_123135.json
+======================================================================

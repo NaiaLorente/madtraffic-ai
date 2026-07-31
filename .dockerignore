@@ -1,0 +1,11 @@
+.env
+.git/
+.claude/
+data/
+cache/
+__pycache__/
+*.pyc
+vid_git.mp4
+output/*.json
+evaluacion_v3_*.json
+postprocessor_stats.json

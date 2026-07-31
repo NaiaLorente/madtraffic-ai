@@ -1,0 +1,31 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Generated data / local databases
+data/
+cache/
+
+# Large / raw artifacts (see output/ for curated summaries instead)
+vid_git.mp4
+output/*.json
+evaluacion_v3_*.json
+postprocessor_stats.json
+
+# Archives
+*.zip
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/

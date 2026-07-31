@@ -1,0 +1,24 @@
+# Runtime dependencies for the deployed app (app.py + agent.py + fetch_data.py)
+# only. For the full local dev/data-pipeline environment (load_data.py,
+# setup_zones.py, setup_rag.py, and the various analysis scripts), use
+# requirements.txt instead.
+#
+# Deliberately does NOT include sentence-transformers/torch: the deployed
+# app runs with RAG_EMBEDDING_BACKEND=remote (see Dockerfile), which calls
+# HF's Inference API instead of loading the embedding model in-process —
+# saves ~700MB+ RAM. Local dev keeps the fast in-process default; see
+# requirements.txt.
+fastapi
+uvicorn
+duckdb
+chromadb
+python-dotenv
+requests
+python-dateutil
+huggingface_hub
+
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+pydantic>=2.9.0
+langsmith>=0.1.100
